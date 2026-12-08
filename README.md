@@ -201,7 +201,6 @@ La API quedará escuchando por defecto en `http://localhost:5266`.
 | `GET` | `/api/Campaign/contacs?top=10` | Consulta los registros de contactos almacenados en `FactCampaignContact`. |
 | `GET` | `/api/Campaign/kpis` | Ejecuta `dbo.sp_CalculateCampaignKPIs` y devuelve KPIs globales, por canal y por ocupación. |
 | `POST` | `/api/Campaign/predict?persistToDb=false` | Evalúa el perfil de un cliente y devuelve probabilidad de suscripción (`yes`/`no`). |
-| `POST` | `/api/Campaign/import-salaries?maxRows=100` | Ejecuta la carga masiva desde `ds_salaries.csv` hacia SQL Server mediante `SqlBulkCopy`. |
 
 ### Ejemplo de Petición de Predicción (`POST /api/Campaign/predict`)
 
