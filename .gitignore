@@ -1,0 +1,28 @@
+# .NET / Rider
+bin/
+obj/
+*.user
+*.suo
+.idea/
+*.pdb
+*.cache
+
+# Python / Jupyter / Spark
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+*.parquet/
+
+# Modelos y datos pesados (ajusta si quieres subir o no best_bank_model.pkl / CSVs)
+*.pkl
+*.onnx
+*.csv
+
+# Secretos y configuraciones locales
+appsettings.Development.json
+.env
