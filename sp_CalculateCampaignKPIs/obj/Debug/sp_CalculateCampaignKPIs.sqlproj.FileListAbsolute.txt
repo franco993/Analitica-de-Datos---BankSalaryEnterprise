@@ -1,0 +1,5 @@
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/sp_CalculateCampaignKPIs/bin/Debug/sp_CalculateCampaignKPIs.dacpac
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/sp_CalculateCampaignKPIs/obj/Debug/Model.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/sp_CalculateCampaignKPIs/obj/Debug/refactor.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/sp_CalculateCampaignKPIs/obj/Debug/postdeploy.sql
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/sp_CalculateCampaignKPIs/obj/Debug/predeploy.sql

@@ -1,0 +1,8 @@
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/bin/Debug/02_Create_FactSalaryRecord.dacpac
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/bin/Debug/01_Create_DimJobRole.dacpac
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/obj/Debug/02_Create_FactSalaryRecord.sqlproj.AssemblyReference.cache
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/obj/Debug/02_Creat.1A061153.Up2Date
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/obj/Debug/Model.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/obj/Debug/refactor.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/obj/Debug/postdeploy.sql
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/obj/Debug/predeploy.sql

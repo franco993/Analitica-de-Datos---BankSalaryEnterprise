@@ -1,0 +1,93 @@
+{
+  "version": 3,
+  "targets": {
+    ".NETStandard,Version=v2.1": {
+      "01_Create_DimJobRole/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "compile": {
+          "bin/placeholder/01_Create_DimJobRole.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/01_Create_DimJobRole.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "01_Create_DimJobRole/1.0.0": {
+      "type": "project",
+      "path": "../01_Create_DimJobRole/01_Create_DimJobRole.sqlproj",
+      "msbuildProject": "../01_Create_DimJobRole/01_Create_DimJobRole.sqlproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    ".NETStandard,Version=v2.1": [
+      "01_Create_DimJobRole >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "/Users/francocarrasco/.nuget/packages/": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/02_Create_FactSalaryRecord.sqlproj",
+      "projectName": "02_Create_FactSalaryRecord",
+      "projectPath": "/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/02_Create_FactSalaryRecord.sqlproj",
+      "packagesPath": "/Users/francocarrasco/.nuget/packages/",
+      "outputPath": "/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/obj/",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "/Users/francocarrasco/.nuget/NuGet/NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "netstandard2.1"
+      ],
+      "sources": {
+        "/usr/local/share/dotnet/library-packs": {},
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "netstandard2.1": {
+          "framework": "netstandard2.1",
+          "targetAlias": "netstandard2.1",
+          "projectReferences": {
+            "/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/01_Create_DimJobRole/01_Create_DimJobRole.sqlproj": {
+              "projectPath": "/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/01_Create_DimJobRole/01_Create_DimJobRole.sqlproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "noWarn": [
+          "NU5128"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "9.0.300"
+    },
+    "frameworks": {
+      "netstandard2.1": {
+        "framework": "netstandard2.1",
+        "targetAlias": "netstandard2.1",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.300/RuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

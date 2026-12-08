@@ -1,0 +1,5 @@
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/01_Create_DimJobRole/bin/Debug/01_Create_DimJobRole.dacpac
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/01_Create_DimJobRole/obj/Debug/Model.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/01_Create_DimJobRole/obj/Debug/refactor.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/01_Create_DimJobRole/obj/Debug/postdeploy.sql
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/01_Create_DimJobRole/obj/Debug/predeploy.sql

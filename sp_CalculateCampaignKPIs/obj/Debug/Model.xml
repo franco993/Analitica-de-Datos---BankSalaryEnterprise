@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DataSchemaModel FileFormatVersion="1.2" SchemaVersion="2.9" DspName="Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider" CollationLcid="1033" CollationCaseSensitive="False" xmlns="http://schemas.microsoft.com/sqlserver/dac/Serialization/2012/02">
+	<Header>
+		<CustomData Category="AnsiNulls">
+			<Metadata Name="AnsiNulls" Value="True" />
+		</CustomData>
+		<CustomData Category="QuotedIdentifier">
+			<Metadata Name="QuotedIdentifier" Value="True" />
+		</CustomData>
+		<CustomData Category="CompatibilityMode">
+			<Metadata Name="CompatibilityMode" Value="170" />
+		</CustomData>
+		<CustomData Category="SqlCmdVariables" Type="SqlCmdVariable" />
+	</Header>
+	<Model>
+		<Element Type="SqlDatabaseOptions">
+			<Property Name="Collation" Value="SQL_Latin1_General_CP1_CI_AS" />
+			<Property Name="IsAnsiNullDefaultOn" Value="True" />
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Property Name="IsAnsiWarningsOn" Value="True" />
+			<Property Name="IsArithAbortOn" Value="True" />
+			<Property Name="IsConcatNullYieldsNullOn" Value="True" />
+			<Property Name="IsTornPageProtectionOn" Value="False" />
+			<Property Name="IsFullTextEnabled" Value="True" />
+			<Property Name="PageVerifyMode" Value="3" />
+			<Property Name="DefaultLanguage" Value="" />
+			<Property Name="DefaultFullTextLanguage" Value="" />
+			<Property Name="QueryStoreStaleQueryThreshold" Value="367" />
+			<Relationship Name="DefaultFilegroup">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[PRIMARY]" />
+				</Entry>
+			</Relationship>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[sp_CalculateCampaignKPIs]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+    SET NOCOUNT ON;
+
+    -- 1. KPI Global de la campaña
+    SELECT
+        COUNT(f.ContactID) AS TotalContacts,
+        SUM(CASE WHEN f.DepositResult = 'yes' THEN 1 ELSE 0 END) AS TotalSuccesses,
+        CASE
+            WHEN COUNT(f.ContactID) = 0 THEN CAST(0.00 AS DECIMAL(5,2))
+            ELSE CAST(
+                    SUM(CASE WHEN f.DepositResult = 'yes' THEN 1 ELSE 0 END) * 100.0 / COUNT(f.ContactID)
+                AS DECIMAL(5,2)
+                 )
+            END AS ConversionRatePercentage,
+        CAST(AVG(CAST(f.DurationSeconds AS FLOAT)) AS DECIMAL(10,2)) AS AvgDurationSeconds,
+        CAST(AVG(CAST(c.Balance AS FLOAT)) AS DECIMAL(12,2)) AS AvgBalance
+    FROM FactCampaignContact f
+             INNER JOIN DimCliente c ON f.ClienteID = c.ClienteID;
+
+    -- 2. KPIs por tipo de contacto (ContactType)
+    SELECT
+        f.ContactType,
+        COUNT(f.ContactID) AS TotalContacts,
+        SUM(CASE WHEN f.DepositResult = 'yes' THEN 1 ELSE 0 END) AS Successes,
+        CASE
+            WHEN COUNT(f.ContactID) = 0 THEN CAST(0.00 AS DECIMAL(5,2))
+            ELSE CAST(
+                    SUM(CASE WHEN f.DepositResult = 'yes' THEN 1 ELSE 0 END) * 100.0 / COUNT(f.ContactID)
+                AS DECIMAL(5,2)
+                 )
+            END AS ConversionRatePercentage,
+        CAST(AVG(CAST(f.DurationSeconds AS FLOAT)) AS DECIMAL(10,2)) AS AvgDurationSeconds
+    FROM FactCampaignContact f
+    GROUP BY f.ContactType
+    ORDER BY ConversionRatePercentage DESC;
+
+    -- 3. KPIs por ocupación / profesión (Job)
+    SELECT
+        c.Job,
+        COUNT(f.ContactID) AS TotalContacts,
+        SUM(CASE WHEN f.DepositResult = 'yes' THEN 1 ELSE 0 END) AS Successes,
+        CASE
+            WHEN COUNT(f.ContactID) = 0 THEN CAST(0.00 AS DECIMAL(5,2))
+            ELSE CAST(
+                    SUM(CASE WHEN f.DepositResult = 'yes' THEN 1 ELSE 0 END) * 100.0 / COUNT(f.ContactID)
+                AS DECIMAL(5,2)
+                 )
+            END AS ConversionRatePercentage
+    FROM FactCampaignContact f
+             INNER JOIN DimCliente c ON f.ClienteID = c.ClienteID
+    GROUP BY c.Job
+    ORDER BY ConversionRatePercentage DESC, TotalContacts DESC;
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry />
+				<Entry />
+				<Entry />
+				<Entry />
+				<Entry />
+				<Entry />
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[float]" />
+				</Entry>
+				<Entry />
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[float]" />
+				</Entry>
+				<Entry />
+				<Entry />
+				<Entry />
+				<Entry />
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[float]" />
+				</Entry>
+				<Entry />
+				<Entry />
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="Length" Value="2227" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="CREATE   PROCEDURE sp_CalculateCampaignKPIs&#xA;AS" />
+			</Annotation>
+		</Element>
+	</Model>
+</DataSchemaModel>

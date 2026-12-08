@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DataSchemaModel FileFormatVersion="1.2" SchemaVersion="2.9" DspName="Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider" CollationLcid="1033" CollationCaseSensitive="False" xmlns="http://schemas.microsoft.com/sqlserver/dac/Serialization/2012/02">
+	<Header>
+		<CustomData Category="AnsiNulls">
+			<Metadata Name="AnsiNulls" Value="True" />
+		</CustomData>
+		<CustomData Category="QuotedIdentifier">
+			<Metadata Name="QuotedIdentifier" Value="True" />
+		</CustomData>
+		<CustomData Category="CompatibilityMode">
+			<Metadata Name="CompatibilityMode" Value="170" />
+		</CustomData>
+		<CustomData Category="Reference" Type="SqlSchema">
+			<Metadata Name="FileName" Value="/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/bin/Debug/02_Create_FactSalaryRecord.dacpac" />
+			<Metadata Name="LogicalName" Value="02_Create_FactSalaryRecord.dacpac" />
+		</CustomData>
+		<CustomData Category="Reference" Type="SqlSchema">
+			<Metadata Name="FileName" Value="/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/03_Create_AuditSalaryChanges/bin/Debug/03_Create_AuditSalaryChanges.dacpac" />
+			<Metadata Name="LogicalName" Value="03_Create_AuditSalaryChanges.dacpac" />
+		</CustomData>
+		<CustomData Category="Reference" Type="SqlSchema">
+			<Metadata Name="FileName" Value="/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/01_Create_DimJobRole/bin/Debug/01_Create_DimJobRole.dacpac" />
+			<Metadata Name="LogicalName" Value="01_Create_DimJobRole.dacpac" />
+		</CustomData>
+		<CustomData Category="SqlCmdVariables" Type="SqlCmdVariable" />
+	</Header>
+	<Model>
+		<Element Type="SqlDatabaseOptions">
+			<Property Name="Collation" Value="SQL_Latin1_General_CP1_CI_AS" />
+			<Property Name="IsAnsiNullDefaultOn" Value="True" />
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Property Name="IsAnsiWarningsOn" Value="True" />
+			<Property Name="IsArithAbortOn" Value="True" />
+			<Property Name="IsConcatNullYieldsNullOn" Value="True" />
+			<Property Name="IsTornPageProtectionOn" Value="False" />
+			<Property Name="IsFullTextEnabled" Value="True" />
+			<Property Name="PageVerifyMode" Value="3" />
+			<Property Name="DefaultLanguage" Value="" />
+			<Property Name="DefaultFullTextLanguage" Value="" />
+			<Property Name="QueryStoreStaleQueryThreshold" Value="367" />
+			<Relationship Name="DefaultFilegroup">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[PRIMARY]" />
+				</Entry>
+			</Relationship>
+		</Element>
+		<Element Type="SqlDmlTrigger" Name="[dbo].[trg_AuditSalaryInUsdUpdate]">
+			<Property Name="IsUpdateTrigger" Value="True" />
+			<Property Name="SqlTriggerType" Value="2" />
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+    SET NOCOUNT ON;
+    IF UPDATE(SalaryInUsd)
+        BEGIN
+            INSERT INTO AuditSalaryChanges (SalaryId, OldSalaryUsd, NewSalaryUsd, ChangedBy)
+            SELECT
+                i.SalaryId,
+                d.SalaryInUsd,
+                i.SalaryInUsd,
+                SYSTEM_USER
+            FROM inserted i
+                     INNER JOIN deleted d ON i.SalaryId = d.SalaryId
+            WHERE i.SalaryInUsd <> d.SalaryInUsd;
+        END
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[SalaryInUsd]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="03_Create_AuditSalaryChanges.dacpac" Name="[dbo].[AuditSalaryChanges]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="03_Create_AuditSalaryChanges.dacpac" Name="[dbo].[AuditSalaryChanges].[SalaryId]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="03_Create_AuditSalaryChanges.dacpac" Name="[dbo].[AuditSalaryChanges].[OldSalaryUsd]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="03_Create_AuditSalaryChanges.dacpac" Name="[dbo].[AuditSalaryChanges].[NewSalaryUsd]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="03_Create_AuditSalaryChanges.dacpac" Name="[dbo].[AuditSalaryChanges].[ChangedBy]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[SalaryId]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[SalaryId]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[SalaryInUsd]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[SalaryInUsd]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parent">
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="Length" Value="550" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="CREATE TRIGGER trg_AuditSalaryInUsdUpdate&#xA;    ON FactSalaryRecord&#xA;    AFTER UPDATE&#xA;    AS" />
+			</Annotation>
+		</Element>
+	</Model>
+</DataSchemaModel>

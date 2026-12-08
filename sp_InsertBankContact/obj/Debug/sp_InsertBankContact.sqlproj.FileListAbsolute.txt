@@ -1,0 +1,5 @@
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/sp_InsertBankContact/bin/Debug/sp_InsertBankContact.dacpac
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/sp_InsertBankContact/obj/Debug/Model.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/sp_InsertBankContact/obj/Debug/refactor.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/sp_InsertBankContact/obj/Debug/postdeploy.sql
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/sp_InsertBankContact/obj/Debug/predeploy.sql

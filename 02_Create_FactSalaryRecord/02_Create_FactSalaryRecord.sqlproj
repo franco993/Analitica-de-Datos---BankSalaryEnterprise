@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build">
+    <Sdk Name="Microsoft.Build.Sql" Version="2.2.0"/>
+    <PropertyGroup>
+        <Name>_02_Create_FactSalaryRecord</Name>
+        <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+        <ModelCollation>1033, CI</ModelCollation>
+        <ProjectGuid>CEE42967-28A2-4A40-8BE6-04A41FAA0F9E</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+      <ProjectReference Include="..\01_Create_DimJobRole\01_Create_DimJobRole.sqlproj">
+        <IsModelAware>True</IsModelAware>
+        <GenerateSqlClrDdl>True</GenerateSqlClrDdl>
+      </ProjectReference>
+    </ItemGroup>
+</Project>

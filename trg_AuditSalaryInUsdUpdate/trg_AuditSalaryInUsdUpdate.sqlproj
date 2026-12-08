@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build">
+    <Sdk Name="Microsoft.Build.Sql" Version="2.2.0"/>
+    <PropertyGroup>
+        <Name>trg_AuditSalaryInUsdUpdate</Name>
+        <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+        <ModelCollation>1033, CI</ModelCollation>
+        <ProjectGuid>FD2B7E60-DCEE-47AC-AD8A-36AC12060B04</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+      <ProjectReference Include="..\02_Create_FactSalaryRecord\02_Create_FactSalaryRecord.sqlproj">
+        <IsModelAware>True</IsModelAware>
+        <GenerateSqlClrDdl>True</GenerateSqlClrDdl>
+      </ProjectReference>
+      <ProjectReference Include="..\03_Create_AuditSalaryChanges\03_Create_AuditSalaryChanges.sqlproj">
+        <IsModelAware>True</IsModelAware>
+        <GenerateSqlClrDdl>True</GenerateSqlClrDdl>
+      </ProjectReference>
+    </ItemGroup>
+</Project>

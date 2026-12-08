@@ -1,0 +1,5 @@
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/03_Create_AuditSalaryChanges/bin/Debug/03_Create_AuditSalaryChanges.dacpac
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/03_Create_AuditSalaryChanges/obj/Debug/Model.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/03_Create_AuditSalaryChanges/obj/Debug/refactor.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/03_Create_AuditSalaryChanges/obj/Debug/postdeploy.sql
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/03_Create_AuditSalaryChanges/obj/Debug/predeploy.sql

@@ -1,0 +1,11 @@
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/bin/Debug/net9.0/BankSalaryEnterprise.Core.deps.json
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/bin/Debug/net9.0/BankSalaryEnterprise.Core.dll
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/bin/Debug/net9.0/BankSalaryEnterprise.Core.pdb
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/obj/Debug/net9.0/BankSalaryEnterprise.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/obj/Debug/net9.0/BankSalaryEnterprise.Core.AssemblyInfoInputs.cache
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/obj/Debug/net9.0/BankSalaryEnterprise.Core.AssemblyInfo.cs
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/obj/Debug/net9.0/BankSalaryEnterprise.Core.csproj.CoreCompileInputs.cache
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/obj/Debug/net9.0/BankSalaryEnterprise.Core.dll
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/obj/Debug/net9.0/refint/BankSalaryEnterprise.Core.dll
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/obj/Debug/net9.0/BankSalaryEnterprise.Core.pdb
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Core/obj/Debug/net9.0/ref/BankSalaryEnterprise.Core.dll

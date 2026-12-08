@@ -1,0 +1,15 @@
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/bin/Debug/net9.0/BankSalaryEnterprise.Infrastructure.deps.json
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/bin/Debug/net9.0/BankSalaryEnterprise.Infrastructure.dll
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/bin/Debug/net9.0/BankSalaryEnterprise.Infrastructure.pdb
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/bin/Debug/net9.0/BankSalaryEnterprise.Core.dll
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/bin/Debug/net9.0/BankSalaryEnterprise.Core.pdb
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/obj/Debug/net9.0/BankSalaryEnterprise.Infrastructure.csproj.AssemblyReference.cache
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/obj/Debug/net9.0/BankSalaryEnterprise.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/obj/Debug/net9.0/BankSalaryEnterprise.Infrastructure.AssemblyInfoInputs.cache
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/obj/Debug/net9.0/BankSalaryEnterprise.Infrastructure.AssemblyInfo.cs
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/obj/Debug/net9.0/BankSalaryEnterprise.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/obj/Debug/net9.0/BankSala.6B6FF515.Up2Date
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/obj/Debug/net9.0/BankSalaryEnterprise.Infrastructure.dll
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/obj/Debug/net9.0/refint/BankSalaryEnterprise.Infrastructure.dll
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/obj/Debug/net9.0/BankSalaryEnterprise.Infrastructure.pdb
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/BankSalaryEnterprise.Infrastructure/obj/Debug/net9.0/ref/BankSalaryEnterprise.Infrastructure.dll

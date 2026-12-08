@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DataSchemaModel FileFormatVersion="1.2" SchemaVersion="2.9" DspName="Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider" CollationLcid="1033" CollationCaseSensitive="False" xmlns="http://schemas.microsoft.com/sqlserver/dac/Serialization/2012/02">
+	<Header>
+		<CustomData Category="AnsiNulls">
+			<Metadata Name="AnsiNulls" Value="True" />
+		</CustomData>
+		<CustomData Category="QuotedIdentifier">
+			<Metadata Name="QuotedIdentifier" Value="True" />
+		</CustomData>
+		<CustomData Category="CompatibilityMode">
+			<Metadata Name="CompatibilityMode" Value="170" />
+		</CustomData>
+		<CustomData Category="Reference" Type="SqlSchema">
+			<Metadata Name="FileName" Value="/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/01_Create_DimJobRole/bin/Debug/01_Create_DimJobRole.dacpac" />
+			<Metadata Name="LogicalName" Value="01_Create_DimJobRole.dacpac" />
+		</CustomData>
+		<CustomData Category="Reference" Type="SqlSchema">
+			<Metadata Name="FileName" Value="/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/02_Create_FactSalaryRecord/bin/Debug/02_Create_FactSalaryRecord.dacpac" />
+			<Metadata Name="LogicalName" Value="02_Create_FactSalaryRecord.dacpac" />
+		</CustomData>
+		<CustomData Category="SqlCmdVariables" Type="SqlCmdVariable" />
+	</Header>
+	<Model>
+		<Element Type="SqlDatabaseOptions">
+			<Property Name="Collation" Value="SQL_Latin1_General_CP1_CI_AS" />
+			<Property Name="IsAnsiNullDefaultOn" Value="True" />
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Property Name="IsAnsiWarningsOn" Value="True" />
+			<Property Name="IsArithAbortOn" Value="True" />
+			<Property Name="IsConcatNullYieldsNullOn" Value="True" />
+			<Property Name="IsTornPageProtectionOn" Value="False" />
+			<Property Name="IsFullTextEnabled" Value="True" />
+			<Property Name="PageVerifyMode" Value="3" />
+			<Property Name="DefaultLanguage" Value="" />
+			<Property Name="DefaultFullTextLanguage" Value="" />
+			<Property Name="QueryStoreStaleQueryThreshold" Value="367" />
+			<Relationship Name="DefaultFilegroup">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[PRIMARY]" />
+				</Entry>
+			</Relationship>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[sp_UpsertSalaryAndStats]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        BEGIN TRAN;
+        DECLARE @RoleId INT;
+
+        SELECT @RoleId = JobRoleId FROM DimJobRole WHERE JobTitle = @JobTitle;
+        IF @RoleId IS NULL
+            BEGIN
+                INSERT INTO DimJobRole (JobTitle) VALUES (@JobTitle);
+                SET @RoleId = SCOPE_IDENTITY();
+            END
+
+        INSERT INTO FactSalaryRecord (
+            WorkYear, ExperienceLevel, EmploymentType, JobRoleId,
+            Salary, SalaryCurrency, SalaryInUsd, EmployeeResidence,
+            RemoteRatio, CompanyLocation, CompanySize
+        )
+        VALUES (
+                   @WorkYear, @ExperienceLevel, @EmploymentType, @RoleId,
+                   @Salary, @SalaryCurrency, @SalaryInUsd, @EmployeeResidence,
+                   @RemoteRatio, @CompanyLocation, @CompanySize
+               );
+
+        COMMIT TRAN;
+
+        -- Estadísticas descriptivas del rol en USD
+        SELECT
+            r.JobTitle,
+            COUNT(*) AS TotalRecords,
+            AVG(CAST(f.SalaryInUsd AS FLOAT)) AS MeanUsd,
+            MIN(f.SalaryInUsd) AS MinUsd,
+            MAX(f.SalaryInUsd) AS MaxUsd
+        FROM FactSalaryRecord f
+                 INNER JOIN DimJobRole r ON f.JobRoleId = r.JobRoleId
+        WHERE r.JobTitle = @JobTitle
+        GROUP BY r.JobTitle;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRAN;
+        THROW;
+    END CATCH
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[int]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="01_Create_DimJobRole.dacpac" Name="[dbo].[DimJobRole]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="01_Create_DimJobRole.dacpac" Name="[dbo].[DimJobRole].[JobRoleId]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="01_Create_DimJobRole.dacpac" Name="[dbo].[DimJobRole].[JobTitle]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@JobTitle]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[WorkYear]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[ExperienceLevel]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[EmploymentType]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[JobRoleId]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[Salary]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[SalaryCurrency]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[SalaryInUsd]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[EmployeeResidence]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[RemoteRatio]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[CompanyLocation]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[CompanySize]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@WorkYear]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@ExperienceLevel]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@EmploymentType]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@Salary]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@SalaryCurrency]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@SalaryInUsd]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@EmployeeResidence]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@RemoteRatio]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@CompanyLocation]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[sp_UpsertSalaryAndStats].[@CompanySize]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[JobRoleId]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="01_Create_DimJobRole.dacpac" Name="[dbo].[DimJobRole].[JobRoleId]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="01_Create_DimJobRole.dacpac" Name="[dbo].[DimJobRole].[JobTitle]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[float]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="02_Create_FactSalaryRecord.dacpac" Name="[dbo].[FactSalaryRecord].[SalaryInUsd]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@WorkYear]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@ExperienceLevel]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="5" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[varchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@EmploymentType]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="5" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[varchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@JobTitle]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="120" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[varchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@Salary]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[bigint]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@SalaryCurrency]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="10" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[varchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@SalaryInUsd]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@EmployeeResidence]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="10" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[varchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@RemoteRatio]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@CompanyLocation]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="10" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[varchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[sp_UpsertSalaryAndStats].[@CompanySize]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="5" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[varchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="Length" Value="1753" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="CREATE PROCEDURE sp_UpsertSalaryAndStats&#xA;    @WorkYear INT,&#xA;    @ExperienceLevel VARCHAR(5),&#xA;    @EmploymentType VARCHAR(5),&#xA;    @JobTitle VARCHAR(120),&#xA;    @Salary BIGINT,&#xA;    @SalaryCurrency VARCHAR(10),&#xA;    @SalaryInUsd INT,&#xA;    @EmployeeResidence VARCHAR(10),&#xA;    @RemoteRatio INT,&#xA;    @CompanyLocation VARCHAR(10),&#xA;    @CompanySize VARCHAR(5)&#xA;AS" />
+			</Annotation>
+		</Element>
+	</Model>
+</DataSchemaModel>

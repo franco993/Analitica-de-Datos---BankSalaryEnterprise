@@ -1,0 +1,10 @@
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/trg_AuditSalaryInUsdUpdate/bin/Debug/trg_AuditSalaryInUsdUpdate.dacpac
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/trg_AuditSalaryInUsdUpdate/bin/Debug/01_Create_DimJobRole.dacpac
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/trg_AuditSalaryInUsdUpdate/bin/Debug/02_Create_FactSalaryRecord.dacpac
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/trg_AuditSalaryInUsdUpdate/bin/Debug/03_Create_AuditSalaryChanges.dacpac
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/trg_AuditSalaryInUsdUpdate/obj/Debug/trg_AuditSalaryInUsdUpdate.sqlproj.AssemblyReference.cache
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/trg_AuditSalaryInUsdUpdate/obj/Debug/trg_Audi.CCC3F8D4.Up2Date
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/trg_AuditSalaryInUsdUpdate/obj/Debug/Model.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/trg_AuditSalaryInUsdUpdate/obj/Debug/refactor.xml
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/trg_AuditSalaryInUsdUpdate/obj/Debug/postdeploy.sql
+/Users/francocarrasco/RiderProjects/BankSalaryEnterprise/trg_AuditSalaryInUsdUpdate/obj/Debug/predeploy.sql

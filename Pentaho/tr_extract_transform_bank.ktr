@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>tr_extract_transform_bank</name>
+    <description>Extracción y transformación del dataset bank.csv para Azure SQL</description>
+    <extended_description/>
+    <trans_version/>
+    <trans_type>Normal</trans_type>
+    <directory>/</directory>
+    <parameters>
+    </parameters>
+    <log>
+      <trans-log-table><connection/></trans-log-table>
+    </log>
+    <maxdate>
+      <connection/>
+      <table/>
+      <field1/>
+      <field2/>
+    </maxdate>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <shared_objects_file/>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <dependencies>
+    </dependencies>
+    <partitionschemas>
+    </partitionschemas>
+    <slaveservers>
+    </slaveservers>
+    <clusterschemas>
+    </clusterschemas>
+    <created_user>-</created_user>
+    <created_date>2026/10/21 00:00:00</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/12/07 00:00:00</modified_date>
+    <key_for_session_key>H4sIAAAAAAAAAOMrSM7Py0xNLU0EAZwEAHY=</key_for_session_key>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads>
+  </notepads>
+  <order>
+    <hop>
+      <from>CSV file input - bank.csv</from>
+      <to>Filter rows - Validate Age</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Filter rows - Validate Age</from>
+      <to>Select values - Type Casting</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select values - Type Casting</from>
+      <to>Call DB Procedure - sp_InsertBankContact</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>CSV file input - bank.csv</name>
+    <type>CsvInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <filename>${Internal.Entry.Current.Directory}/bank.csv</filename>
+    <filename_field/>
+    <rownum_field/>
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>N</newline_possible>
+    <encoding>UTF-8</encoding>
+    <fields>
+      <field><name>age</name><type>Integer</type><format>#</format><currency>$</currency><decimal>.</decimal><group>,</group><length>15</length><precision>0</precision><trim_type>none</trim_type></field>
+      <field><name>job</name><type>String</type><format/><currency/><decimal/><group/><length>50</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>marital</name><type>String</type><format/><currency/><decimal/><group/><length>20</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>education</name><type>String</type><format/><currency/><decimal/><group/><length>30</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>default</name><type>String</type><format/><currency/><decimal/><group/><length>5</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>balance</name><type>Integer</type><format>#</format><currency>$</currency><decimal>.</decimal><group>,</group><length>15</length><precision>0</precision><trim_type>none</trim_type></field>
+      <field><name>housing</name><type>String</type><format/><currency/><decimal/><group/><length>5</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>loan</name><type>String</type><format/><currency/><decimal/><group/><length>5</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>contact</name><type>String</type><format/><currency/><decimal/><group/><length>20</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>day</name><type>Integer</type><format>#</format><currency/><decimal>.</decimal><group>,</group><length>15</length><precision>0</precision><trim_type>none</trim_type></field>
+      <field><name>month</name><type>String</type><format/><currency/><decimal/><group/><length>10</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>duration</name><type>Integer</type><format>#</format><currency/><decimal>.</decimal><group>,</group><length>15</length><precision>0</precision><trim_type>none</trim_type></field>
+      <field><name>campaign</name><type>Integer</type><format>#</format><currency/><decimal>.</decimal><group>,</group><length>15</length><precision>0</precision><trim_type>none</trim_type></field>
+      <field><name>pdays</name><type>Integer</type><format>#</format><currency/><decimal>.</decimal><group>,</group><length>15</length><precision>0</precision><trim_type>none</trim_type></field>
+      <field><name>previous</name><type>Integer</type><format>#</format><currency/><decimal>.</decimal><group>,</group><length>15</length><precision>0</precision><trim_type>none</trim_type></field>
+      <field><name>poutcome</name><type>String</type><format/><currency/><decimal/><group/><length>20</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>deposit</name><type>String</type><format/><currency/><decimal/><group/><length>5</length><precision>-1</precision><trim_type>both</trim_type></field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>144</xloc><yloc>128</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>Filter rows - Validate Age</name>
+    <type>FilterRows</type>
+    <description>Filtra clientes mayores o iguales a 18 años</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <send_true_to>Select values - Type Casting</send_true_to>
+    <send_false_to/>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>age</leftvalue>
+        <function>&gt;=</function>
+        <rightvalue/>
+        <value><name>constant</name><type>Integer</type><text>18</text><length>-1</length><precision>0</precision><isnull>N</isnull><mask>#</mask></value>
+      </condition>
+    </compare>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>336</xloc><yloc>128</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>Select values - Type Casting</name>
+    <type>SelectValues</type>
+    <description>Alinea los nombres y tipos de campos con sp_InsertBankContact</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <fields>
+      <field><name>age</name><rename>Age</rename></field>
+      <field><name>job</name><rename>Job</rename></field>
+      <field><name>marital</name><rename>Marital</rename></field>
+      <field><name>education</name><rename>Education</rename></field>
+      <field><name>default</name><rename>DefaultStatus</rename></field>
+      <field><name>balance</name><rename>Balance</rename></field>
+      <field><name>housing</name><rename>Housing</rename></field>
+      <field><name>loan</name><rename>Loan</rename></field>
+      <field><name>contact</name><rename>ContactType</rename></field>
+      <field><name>day</name><rename>ContactDay</rename></field>
+      <field><name>month</name><rename>ContactMonth</rename></field>
+      <field><name>duration</name><rename>DurationSeconds</rename></field>
+      <field><name>campaign</name><rename>CampaignCount</rename></field>
+      <field><name>pdays</name><rename>PDays</rename></field>
+      <field><name>previous</name><rename>PreviousCount</rename></field>
+      <field><name>poutcome</name><rename>POutcome</rename></field>
+      <field><name>deposit</name><rename>DepositResult</rename></field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>528</xloc><yloc>128</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>Call DB Procedure - sp_InsertBankContact</name>
+    <type>DBProc</type>
+    <description>Inserta transaccionalmente en DimCliente y FactCampaignContact</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>AzureSQL_BankDB</connection>
+    <procedure>dbo.sp_InsertBankContact</procedure>
+    <lookup>
+      <arg><name>Age</name><direction>IN</direction><type>Integer</type></arg>
+      <arg><name>Job</name><direction>IN</direction><type>String</type></arg>
+      <arg><name>Marital</name><direction>IN</direction><type>String</type></arg>
+      <arg><name>Education</name><direction>IN</direction><type>String</type></arg>
+      <arg><name>DefaultStatus</name><direction>IN</direction><type>String</type></arg>
+      <arg><name>Balance</name><direction>IN</direction><type>Integer</type></arg>
+      <arg><name>Housing</name><direction>IN</direction><type>String</type></arg>
+      <arg><name>Loan</name><direction>IN</direction><type>String</type></arg>
+      <arg><name>ContactType</name><direction>IN</direction><type>String</type></arg>
+      <arg><name>ContactDay</name><direction>IN</direction><type>Integer</type></arg>
+      <arg><name>ContactMonth</name><direction>IN</direction><type>String</type></arg>
+      <arg><name>DurationSeconds</name><direction>IN</direction><type>Integer</type></arg>
+      <arg><name>CampaignCount</name><direction>IN</direction><type>Integer</type></arg>
+      <arg><name>PDays</name><direction>IN</direction><type>Integer</type></arg>
+      <arg><name>PreviousCount</name><direction>IN</direction><type>Integer</type></arg>
+      <arg><name>POutcome</name><direction>IN</direction><type>String</type></arg>
+      <arg><name>DepositResult</name><direction>IN</direction><type>String</type></arg>
+    </lookup>
+    <result><name/><type>Number</type></result>
+    <auto_commit>Y</auto_commit>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>752</xloc><yloc>128</yloc><draw>Y</draw></GUI>
+  </step>
+  <step_error_handling>
+  </step_error_handling>
+  <slave-step-copy-partition-schema>
+  </slave-step-copy-partition-schema>
+</transformation>

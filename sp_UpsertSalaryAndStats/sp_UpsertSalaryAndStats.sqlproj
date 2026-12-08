@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build">
+    <Sdk Name="Microsoft.Build.Sql" Version="2.2.0"/>
+    <PropertyGroup>
+        <Name>sp_UpsertSalaryAndStats</Name>
+        <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+        <ModelCollation>1033, CI</ModelCollation>
+        <ProjectGuid>236EF7E1-AD4B-422B-976E-82DD7F7BDAA9</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+      <ProjectReference Include="..\01_Create_DimJobRole\01_Create_DimJobRole.sqlproj">
+        <IsModelAware>True</IsModelAware>
+        <GenerateSqlClrDdl>True</GenerateSqlClrDdl>
+      </ProjectReference>
+      <ProjectReference Include="..\02_Create_FactSalaryRecord\02_Create_FactSalaryRecord.sqlproj">
+        <IsModelAware>True</IsModelAware>
+        <GenerateSqlClrDdl>True</GenerateSqlClrDdl>
+      </ProjectReference>
+    </ItemGroup>
+</Project>

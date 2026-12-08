@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:5266
+
+### 1. Ver Esquema OpenAPi
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json
+
+### 2. Predicción de depósito (sin persistir en BD)
+POST {{baseUrl}}/api/Campaign/predict?persistToDb=false
+Content-Type: application/json
+
+{
+  "age": 42,
+  "job": "management",
+  "marital": "married",
+  "education": "tertiary",
+  "default": "no",
+  "balance": 1500,
+  "housing": "yes",
+  "loan": "no",
+  "contact": "cellular",
+  "day": 15,
+  "month": "may",
+  "duration": 320,
+  "campaign": 1,
+  "pdays": -1,
+  "previous": 0,
+  "poutcome": "unknown"
+}
+
+### 3. Consultar contactos en base de datos
+GET {{baseUrl}}/api/Campaign/contacs?top=10
+Accept: application/json
+
+### 4. Consultar KPIs de campaña
+GET {{baseUrl}}/api/Campaign/kpis
+Accept: application/json
+
+### 5. Carga masiva desde ds_salaries.csv (si habilitas el endpoint import-salaries)
+POST {{baseUrl}}/api/Campaign/import-salaries?maxRows=100
+Accept: application/json

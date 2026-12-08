@@ -1,0 +1,169 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankSalaryEnterprise.API", "BankSalaryEnterprise.API\BankSalaryEnterprise.API.csproj", "{9E00EB5E-7077-44B7-AF65-581D12F74F41}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "5. Backend_DotNet", "5. Backend_DotNet", "{064D0F24-48F5-4569-8D9F-D6DD23B8F7A9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1. Database", "1. Database", "{D6A4D806-5823-4A84-9299-A509968D620B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2. ETL_Orchestration", "2. ETL_Orchestration", "{EFC80DDD-4781-4154-8A90-9BD1D160E347}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3.Spark_BigData", "3.Spark_BigData", "{EBA59F27-1D58-48A8-9707-C1F26441EDB9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4. ML_DeepLearning", "4. ML_DeepLearning", "{D11C3200-A24C-4D92-A8A9-D2664707A641}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DDL", "DDL", "{DAA36E06-A13D-45E6-90CB-D3BFACF41BDD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "StoredProcedures", "StoredProcedures", "{88E97FFA-56A0-4F38-85F6-D4031273F6E0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Triggers", "Triggers", "{850DE75A-4701-4987-A254-8A4EC37289B2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Pentaho", "Pentaho", "{BEB46A2F-EB5E-4D7F-9D8D-542991217FA3}"
+	ProjectSection(SolutionItems) = preProject
+		Pentaho\jb_main_etl_orchestration.kjb = Pentaho\jb_main_etl_orchestration.kjb
+		Pentaho\tr_extract_transform_bank.ktr = Pentaho\tr_extract_transform_bank.ktr
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "NiFi", "NiFi", "{1B0B83E3-4B1A-4364-B0DC-287BBFF84DD7}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Downloads\nifi_bank_ingestion_flow.json = ..\..\Downloads\nifi_bank_ingestion_flow.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Control-M", "Control-M", "{E1BD750D-DF7C-4254-8AC5-42FCB26A1F8B}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Downloads\controlm_bank_pipeline_job.xml = ..\..\Downloads\controlm_bank_pipeline_job.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "notebooks", "notebooks", "{885BACD8-2A76-4374-9A30-552F5DF5F518}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Downloads\spark_eda_bank.ipynb = ..\..\Downloads\spark_eda_bank.ipynb
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{09B35C48-4386-43F3-A19A-CDC808CD6D67}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Downloads\feature_engineering(1).py = ..\..\Downloads\feature_engineering(1).py
+		..\..\Downloads\spark_batch_processing(1).py = ..\..\Downloads\spark_batch_processing(1).py
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "data", "data", "{15CFA5E9-CE4D-4A49-A7A1-3B4B00402046}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "models", "models", "{BBBA9F80-AB96-4DF2-A9C9-C01554395D38}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Downloads\ml_deep_learning_experiment.ipynb = ..\..\Downloads\ml_deep_learning_experiment.ipynb
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "notebooks", "notebooks", "{F9E607F6-1BFB-4030-8611-8AFF4E8F297C}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Downloads\best_bank_model.pkl = ..\..\Downloads\best_bank_model.pkl
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A5A8E3B3-C360-49E2-AC5A-ED3B851BE9FD}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Downloads\__init__.py = ..\..\Downloads\__init__.py
+		..\..\Downloads\train.py = ..\..\Downloads\train.py
+		..\..\Downloads\evaluate.py = ..\..\Downloads\evaluate.py
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankSalaryEnterprise.Core", "BankSalaryEnterprise.Core\BankSalaryEnterprise.Core.csproj", "{9A5D71F5-60D4-47A3-97C0-75A2CAEBE81A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankSalaryEnterprise.Infrastructure", "BankSalaryEnterprise.Infrastructure\BankSalaryEnterprise.Infrastructure.csproj", "{26CF331B-FADE-4E0C-A949-DF4E8BDDB775}"
+EndProject
+Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "01_Create_DimJobRole", "01_Create_DimJobRole\01_Create_DimJobRole.sqlproj", "{2131B375-DBE5-4124-9AA6-47CE6D6CC8EE}"
+EndProject
+Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "02_Create_FactSalaryRecord", "02_Create_FactSalaryRecord\02_Create_FactSalaryRecord.sqlproj", "{CEE42967-28A2-4A40-8BE6-04A41FAA0F9E}"
+EndProject
+Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "03_Create_AuditSalaryChanges", "03_Create_AuditSalaryChanges\03_Create_AuditSalaryChanges.sqlproj", "{F4E73551-269B-408D-82AC-829B5D54310A}"
+EndProject
+Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "sp_CalculateCampaignKPIs", "sp_CalculateCampaignKPIs\sp_CalculateCampaignKPIs.sqlproj", "{FCF49B87-AF2E-4C48-BEC7-07D93739B130}"
+EndProject
+Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "sp_InsertBankContact", "sp_InsertBankContact\sp_InsertBankContact.sqlproj", "{FC96D252-EE38-435B-AE90-E3C1E185B991}"
+EndProject
+Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "sp_UpsertSalaryAndStats", "sp_UpsertSalaryAndStats\sp_UpsertSalaryAndStats.sqlproj", "{236EF7E1-AD4B-422B-976E-82DD7F7BDAA9}"
+EndProject
+Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "trg_AuditSalaryInUsdUpdate", "trg_AuditSalaryInUsdUpdate\trg_AuditSalaryInUsdUpdate.sqlproj", "{FD2B7E60-DCEE-47AC-AD8A-36AC12060B04}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "raw", "raw", "{779E5198-042F-4EBB-9F4F-B87AA7C590CF}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Downloads\ds_salaries.csv = ..\..\Downloads\ds_salaries.csv
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "processed", "processed", "{0F65F6BD-DAF7-48C7-971C-99B6D83CA59E}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Downloads\processed_bank_data.parquet.py = ..\..\Downloads\processed_bank_data.parquet.py
+		..\..\Downloads\ml_features.parquet.py = ..\..\Downloads\ml_features.parquet.py
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9E00EB5E-7077-44B7-AF65-581D12F74F41}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9E00EB5E-7077-44B7-AF65-581D12F74F41}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9E00EB5E-7077-44B7-AF65-581D12F74F41}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9E00EB5E-7077-44B7-AF65-581D12F74F41}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A5D71F5-60D4-47A3-97C0-75A2CAEBE81A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A5D71F5-60D4-47A3-97C0-75A2CAEBE81A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A5D71F5-60D4-47A3-97C0-75A2CAEBE81A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A5D71F5-60D4-47A3-97C0-75A2CAEBE81A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26CF331B-FADE-4E0C-A949-DF4E8BDDB775}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26CF331B-FADE-4E0C-A949-DF4E8BDDB775}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26CF331B-FADE-4E0C-A949-DF4E8BDDB775}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26CF331B-FADE-4E0C-A949-DF4E8BDDB775}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2131B375-DBE5-4124-9AA6-47CE6D6CC8EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2131B375-DBE5-4124-9AA6-47CE6D6CC8EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2131B375-DBE5-4124-9AA6-47CE6D6CC8EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2131B375-DBE5-4124-9AA6-47CE6D6CC8EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CEE42967-28A2-4A40-8BE6-04A41FAA0F9E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CEE42967-28A2-4A40-8BE6-04A41FAA0F9E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CEE42967-28A2-4A40-8BE6-04A41FAA0F9E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CEE42967-28A2-4A40-8BE6-04A41FAA0F9E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4E73551-269B-408D-82AC-829B5D54310A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4E73551-269B-408D-82AC-829B5D54310A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4E73551-269B-408D-82AC-829B5D54310A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4E73551-269B-408D-82AC-829B5D54310A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FCF49B87-AF2E-4C48-BEC7-07D93739B130}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FCF49B87-AF2E-4C48-BEC7-07D93739B130}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FCF49B87-AF2E-4C48-BEC7-07D93739B130}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FCF49B87-AF2E-4C48-BEC7-07D93739B130}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC96D252-EE38-435B-AE90-E3C1E185B991}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC96D252-EE38-435B-AE90-E3C1E185B991}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC96D252-EE38-435B-AE90-E3C1E185B991}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC96D252-EE38-435B-AE90-E3C1E185B991}.Release|Any CPU.Build.0 = Release|Any CPU
+		{236EF7E1-AD4B-422B-976E-82DD7F7BDAA9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{236EF7E1-AD4B-422B-976E-82DD7F7BDAA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{236EF7E1-AD4B-422B-976E-82DD7F7BDAA9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{236EF7E1-AD4B-422B-976E-82DD7F7BDAA9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD2B7E60-DCEE-47AC-AD8A-36AC12060B04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD2B7E60-DCEE-47AC-AD8A-36AC12060B04}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD2B7E60-DCEE-47AC-AD8A-36AC12060B04}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD2B7E60-DCEE-47AC-AD8A-36AC12060B04}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{9E00EB5E-7077-44B7-AF65-581D12F74F41} = {064D0F24-48F5-4569-8D9F-D6DD23B8F7A9}
+		{DAA36E06-A13D-45E6-90CB-D3BFACF41BDD} = {D6A4D806-5823-4A84-9299-A509968D620B}
+		{88E97FFA-56A0-4F38-85F6-D4031273F6E0} = {D6A4D806-5823-4A84-9299-A509968D620B}
+		{850DE75A-4701-4987-A254-8A4EC37289B2} = {D6A4D806-5823-4A84-9299-A509968D620B}
+		{BEB46A2F-EB5E-4D7F-9D8D-542991217FA3} = {EFC80DDD-4781-4154-8A90-9BD1D160E347}
+		{1B0B83E3-4B1A-4364-B0DC-287BBFF84DD7} = {EFC80DDD-4781-4154-8A90-9BD1D160E347}
+		{E1BD750D-DF7C-4254-8AC5-42FCB26A1F8B} = {EFC80DDD-4781-4154-8A90-9BD1D160E347}
+		{885BACD8-2A76-4374-9A30-552F5DF5F518} = {EBA59F27-1D58-48A8-9707-C1F26441EDB9}
+		{09B35C48-4386-43F3-A19A-CDC808CD6D67} = {EBA59F27-1D58-48A8-9707-C1F26441EDB9}
+		{15CFA5E9-CE4D-4A49-A7A1-3B4B00402046} = {D11C3200-A24C-4D92-A8A9-D2664707A641}
+		{BBBA9F80-AB96-4DF2-A9C9-C01554395D38} = {D11C3200-A24C-4D92-A8A9-D2664707A641}
+		{F9E607F6-1BFB-4030-8611-8AFF4E8F297C} = {D11C3200-A24C-4D92-A8A9-D2664707A641}
+		{A5A8E3B3-C360-49E2-AC5A-ED3B851BE9FD} = {D11C3200-A24C-4D92-A8A9-D2664707A641}
+		{9A5D71F5-60D4-47A3-97C0-75A2CAEBE81A} = {064D0F24-48F5-4569-8D9F-D6DD23B8F7A9}
+		{26CF331B-FADE-4E0C-A949-DF4E8BDDB775} = {064D0F24-48F5-4569-8D9F-D6DD23B8F7A9}
+		{2131B375-DBE5-4124-9AA6-47CE6D6CC8EE} = {DAA36E06-A13D-45E6-90CB-D3BFACF41BDD}
+		{CEE42967-28A2-4A40-8BE6-04A41FAA0F9E} = {DAA36E06-A13D-45E6-90CB-D3BFACF41BDD}
+		{F4E73551-269B-408D-82AC-829B5D54310A} = {DAA36E06-A13D-45E6-90CB-D3BFACF41BDD}
+		{FCF49B87-AF2E-4C48-BEC7-07D93739B130} = {88E97FFA-56A0-4F38-85F6-D4031273F6E0}
+		{FC96D252-EE38-435B-AE90-E3C1E185B991} = {88E97FFA-56A0-4F38-85F6-D4031273F6E0}
+		{236EF7E1-AD4B-422B-976E-82DD7F7BDAA9} = {88E97FFA-56A0-4F38-85F6-D4031273F6E0}
+		{FD2B7E60-DCEE-47AC-AD8A-36AC12060B04} = {850DE75A-4701-4987-A254-8A4EC37289B2}
+		{779E5198-042F-4EBB-9F4F-B87AA7C590CF} = {15CFA5E9-CE4D-4A49-A7A1-3B4B00402046}
+		{0F65F6BD-DAF7-48C7-971C-99B6D83CA59E} = {15CFA5E9-CE4D-4A49-A7A1-3B4B00402046}
+	EndGlobalSection
+EndGlobal
